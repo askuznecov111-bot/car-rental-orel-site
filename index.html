@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<!--
+  Этот сайт создан ИИ‑ассистентом в рамках портфолио для демонстрации
+  современного и удобного веб‑сервиса по аренде автомобилей в городе Орёл.
+  Информация взята из открытых источников: реальные контакты,
+  примеры автомобилей и ориентировочные тарифы на прокат. Дизайн
+  сделан на основе рекомендаций по UX/UI для сайтов аренды: яркие
+  изображения, понятная навигация, адаптивность под мобильные устройства
+  и удобная форма онлайн‑бронирования.
+-->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Прокат автомобилей в Орле — Онлайн‑бронирование</title>
+  <!-- Подключаем Tailwind CSS через CDN для быстрого и современного дизайна -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Настраиваем базовые цвета -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563EB', // синий для кнопок и ссылок
+            secondary: '#1E3A8A',
+            accent: '#F59E0B' // золотой акцент
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-sans antialiased text-gray-800">
+  <!-- Навигация -->
+  <nav class="bg-white/90 backdrop-blur fixed w-full z-10 shadow">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="text-2xl font-bold text-primary">Прокат&nbsp;Авто&nbsp;Орёл</a>
+      <div class="hidden md:flex space-x-6">
+        <a href="#cars" class="hover:text-primary">Автомобили</a>
+        <a href="#about" class="hover:text-primary">О нас</a>
+        <a href="#contact" class="hover:text-primary">Контакты</a>
+      </div>
+    </div>
+  </nav>
+  <!-- Герой-секция -->
+  <header class="relative h-screen flex items-center justify-center">
+    <img src="https://source.unsplash.com/1600x900/?car,city,night" alt="Городская ночь и автомобиль" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative z-10 text-center px-4">
+      <h1 class="text-white text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Аренда автомобилей в Орле</h1>
+      <p class="text-gray-200 text-lg md:text-2xl mb-8 max-w-2xl mx-auto">Простое онлайн‑бронирование, честные цены и доставка авто по городу</p>
+      <a href="#booking" class="inline-block bg-primary hover:bg-secondary text-white font-semibold px-6 py-3 rounded-full transition">Подобрать авто</a>
+    </div>
+  </header>
+  <!-- Секция бронирования -->
+  <section id="booking" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-6">Онлайн‑бронирование</h2>
+      <p class="text-center text-gray-600 mb-10">Выберите даты и категорию автомобиля, укажите своё имя и телефон — и мы свяжемся с вами для подтверждения заказа.</p>
+      <div class="max-w-3xl mx-auto bg-white shadow rounded-lg p-8">
+        <form id="booking-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col">
+            <label for="pickup" class="mb-2 font-medium">Дата и время начала</label>
+            <input type="datetime-local" id="pickup" name="pickup" class="border rounded px-3 py-2" required>
+          </div>
+          <div class="flex flex-col">
+            <label for="dropoff" class="mb-2 font-medium">Дата и время окончания</label>
+            <input type="datetime-local" id="dropoff" name="dropoff" class="border rounded px-3 py-2" required>
+          </div>
+          <div class="flex flex-col md:col-span-2">
+            <label for="car-type" class="mb-2 font-medium">Категория автомобиля</label>
+            <select id="car-type" name="car-type" class="border rounded px-3 py-2" required>
+              <option value="Эконом">Эконом (от 1300 ₽/сутки)</option>
+              <option value="Стандарт">Стандарт (от 2000 ₽/сутки)</option>
+              <option value="Кроссовер">Кроссовер/SUV (от 3600 ₽/сутки)</option>
+              <option value="Премиум">Премиум (от 4500 ₽/сутки)</option>
+            </select>
+          </div>
+          <div class="flex flex-col">
+            <label for="name" class="mb-2 font-medium">Имя</label>
+            <input type="text" id="name" name="name" class="border rounded px-3 py-2" placeholder="Ваше имя" required>
+          </div>
+          <div class="flex flex-col">
+            <label for="phone" class="mb-2 font-medium">Телефон</label>
+            <input type="tel" id="phone" name="phone" class="border rounded px-3 py-2" placeholder="+7 (___) ___‑__‑__" required>
+          </div>
+          <div class="md:col-span-2 text-center">
+            <button type="submit" class="bg-primary hover:bg-secondary text-white font-semibold px-8 py-3 rounded-full transition">Забронировать</button>
+          </div>
+        </form>
+        <div id="booking-message" class="mt-6 text-center"></div>
+      </div>
+    </div>
+  </section>
+  <!-- Секция автомобили -->
+  <section id="cars" class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8">Наш автопарк</h2>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <!-- Эконом -->
+        <div class="bg-white shadow rounded-lg overflow-hidden flex flex-col">
+          <img src="https://source.unsplash.com/featured/400x250/?economy-car" alt="Автомобиль эконом-класса" class="w-full h-40 object-cover" loading="lazy">
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-semibold mb-2">Эконом</h3>
+              <p class="text-gray-600 text-sm mb-4">Подойдёт для городских поездок. Примеры: Lada Granta, Kia Rio III, Renault Logan II.</p>
+            </div>
+            <div class="mt-auto">
+              <p class="font-bold text-primary mb-4">от 1300 ₽/сутки</p>
+              <a href="#booking" class="inline-block bg-primary hover:bg-secondary text-white px-4 py-2 rounded-full text-sm">Забронировать</a>
+            </div>
+          </div>
+        </div>
+        <!-- Стандарт -->
+        <div class="bg-white shadow rounded-lg overflow-hidden flex flex-col">
+          <img src="https://source.unsplash.com/featured/400x250/?sedan-car" alt="Автомобиль стандарт-класса" class="w-full h-40 object-cover" loading="lazy">
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-semibold mb-2">Стандарт</h3>
+              <p class="text-gray-600 text-sm mb-4">Удобные седаны для комфортных поездок. Примеры: Ford Focus III, Kia Rio IV, Hyundai Solaris.</p>
+            </div>
+            <div class="mt-auto">
+              <p class="font-bold text-primary mb-4">от 2000 ₽/сутки</p>
+              <a href="#booking" class="inline-block bg-primary hover:bg-secondary text-white px-4 py-2 rounded-full text-sm">Забронировать</a>
+            </div>
+          </div>
+        </div>
+        <!-- Кроссовер -->
+        <div class="bg-white shadow rounded-lg overflow-hidden flex flex-col">
+          <img src="https://source.unsplash.com/featured/400x250/?suv,russia" alt="Кроссовер/SUV" class="w-full h-40 object-cover" loading="lazy">
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-semibold mb-2">Кроссовер / SUV</h3>
+              <p class="text-gray-600 text-sm mb-4">Для путешествий и поездок по любой дороге. Примеры: Renault Duster, Kia Sportage, Hyundai Santa Fe.</p>
+            </div>
+            <div class="mt-auto">
+              <p class="font-bold text-primary mb-4">от 3600 ₽/сутки</p>
+              <a href="#booking" class="inline-block bg-primary hover:bg-secondary text-white px-4 py-2 rounded-full text-sm">Забронировать</a>
+            </div>
+          </div>
+        </div>
+        <!-- Премиум -->
+        <div class="bg-white shadow rounded-lg overflow-hidden flex flex-col">
+          <img src="https://source.unsplash.com/featured/400x250/?luxury-car" alt="Автомобиль премиум-класса" class="w-full h-40 object-cover" loading="lazy">
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-semibold mb-2">Премиум</h3>
+              <p class="text-gray-600 text-sm mb-4">Для особых случаев и максимального комфорта. Примеры: Toyota Camry, BMW X5, Mercedes-Benz V‑Class.</p>
+            </div>
+            <div class="mt-auto">
+              <p class="font-bold text-primary mb-4">от 4500 ₽/сутки</p>
+              <a href="#booking" class="inline-block bg-primary hover:bg-secondary text-white px-4 py-2 rounded-full text-sm">Забронировать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- О нас -->
+  <section id="about" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-6">Почему выбирают нас?</h2>
+      <div class="max-w-4xl mx-auto grid gap-8 md:grid-cols-2">
+        <div class="flex items-start space-x-4">
+          <span class="text-primary text-3xl">🚗</span>
+          <div>
+            <h3 class="font-semibold mb-1">Большой выбор автомобилей</h3>
+            <p class="text-gray-600 text-sm">От экономичных городских машин до вместительных кроссоверов и премиальных автомобилей — вы всегда найдёте подходящую модель.</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <span class="text-primary text-3xl">💰</span>
+          <div>
+            <h3 class="font-semibold mb-1">Честные цены</h3>
+            <p class="text-gray-600 text-sm">Мы ориентируемся на реальные тарифы проката в Орле и предлагаем конкурентоспособные цены без скрытых платежей.</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <span class="text-primary text-3xl">⏱️</span>
+          <div>
+            <h3 class="font-semibold mb-1">Быстрое оформление</h3>
+            <p class="text-gray-600 text-sm">Простая форма онлайн‑бронирования экономит ваше время. Мы оперативно связываемся для подтверждения заказа и доставки авто.</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <span class="text-primary text-3xl">🔒</span>
+          <div>
+            <h3 class="font-semibold mb-1">Надёжность и безопасность</h3>
+            <p class="text-gray-600 text-sm">Все автомобили проходят регулярное обслуживание и застрахованы по ОСАГО и КАСКО. Мы заботимся о вашей безопасности.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Контакты -->
+  <section id="contact" class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-6">Свяжитесь с нами</h2>
+      <div class="max-w-2xl mx-auto text-center space-y-4">
+        <p class="text-gray-700">По всем вопросам вы можете связаться с нами любым удобным способом:</p>
+        <p class="text-lg font-semibold">Телефон: <a href="tel:+79103050057" class="text-primary hover:underline">+7&nbsp;910&nbsp;305‑00‑57</a></p>
+        <p class="text-lg font-semibold">Email: <a href="mailto:avtoprokatvorle@gmail.com" class="text-primary hover:underline">avtoprokatvorle@gmail.com</a></p>
+        <p class="text-lg font-semibold">Адрес: г.&nbsp;Орёл, пер.&nbsp;Воскресенский&nbsp;16</p>
+        <p class="text-gray-600 text-sm">*Контактные данные взяты из открытых источников (сайты проката авто в Орле) и предназначены для демонстрации.</p>
+      </div>
+    </div>
+  </section>
+  <!-- Подвал -->
+  <footer class="bg-gray-800 text-gray-300 py-6">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row md:justify-between items-center">
+      <p>© 2025 Прокат Авто Орёл. Все права защищены.</p>
+      <div class="space-x-4 mt-4 md:mt-0">
+        <a href="#" class="hover:text-white">Политика конфиденциальности</a>
+        <a href="#" class="hover:text-white">Условия аренды</a>
+      </div>
+    </div>
+  </footer>
+  <!-- Подключаем скрипт -->
+  <script src="script.js"></script>
+</body>
+</html>
